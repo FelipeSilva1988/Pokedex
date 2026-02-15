@@ -13,7 +13,7 @@
                 <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/poke-ball.png" alt="Pokéball" class="pokeball-logo">
                 Pokédex
             </h1>
-            <p class="subtitle">Explore todos os Pokémon</p>
+            <p class="subtitle">Explore all Pokémon</p>
         </header>
 
         <div class="search-container">
@@ -27,49 +27,49 @@
                 <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
                     <path d="M9 17A8 8 0 1 0 9 1a8 8 0 0 0 0 16zM19 19l-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
-                Buscar
+                Search
             </button>
         </div>
 
         <div class="filters">
             <select id="typeFilter">
-                <option value="">Todos os Tipos</option>
+                <option value="">All Types</option>
                 <option value="normal">Normal</option>
-                <option value="fire">Fogo</option>
-                <option value="water">Água</option>
-                <option value="electric">Elétrico</option>
-                <option value="grass">Planta</option>
-                <option value="ice">Gelo</option>
-                <option value="fighting">Lutador</option>
-                <option value="poison">Venenoso</option>
-                <option value="ground">Terra</option>
-                <option value="flying">Voador</option>
-                <option value="psychic">Psíquico</option>
-                <option value="bug">Inseto</option>
-                <option value="rock">Pedra</option>
-                <option value="ghost">Fantasma</option>
-                <option value="dragon">Dragão</option>
+                <option value="fire">Fire</option>
+                <option value="water">Water</option>
+                <option value="electric">Electric</option>
+                <option value="grass">Grass</option>
+                <option value="ice">Ice</option>
+                <option value="fighting">Fighting</option>
+                <option value="poison">Poison</option>
+                <option value="ground">Ground</option>
+                <option value="flying">Flying</option>
+                <option value="psychic">Psychic</option>
+                <option value="bug">Bug</option>
+                <option value="rock">Rock</option>
+                <option value="ghost">Ghost</option>
+                <option value="dragon">Dragon</option>
                 <option value="dark">Sombrio</option>
-                <option value="steel">Aço</option>
-                <option value="fairy">Fada</option>
+                <option value="steel">Steel</option>
+                <option value="fairy">Fairy</option>
             </select>
         </div>
 
         <div id="loadingSpinner" class="loading">
             <div class="spinner"></div>
-            <p>Carregando Pokémon...</p>
+            <p>Loading Pokémon...</p>
         </div>
 
         <div id="pokemonGrid" class="pokemon-grid"></div>
 
         <div class="pagination">
-            <button id="prevBtn" disabled>← Anterior</button>
-            <span id="pageInfo">Página 1</span>
-            <button id="nextBtn">Próxima →</button>
+            <button id="prevBtn" disabled>← Previous</button>
+            <span id="pageInfo">Page 1</span>
+            <button id="nextBtn">Next →</button>
         </div>
     </div>
 
-    <!-- Modal para detalhes do Pokémon -->
+   
     <div id="pokemonModal" class="modal">
         <div class="modal-content">
             <span class="close">&times;</span>

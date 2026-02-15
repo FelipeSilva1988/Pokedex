@@ -1,4 +1,4 @@
-// Configurações
+
 const API_URL = 'https://pokeapi.co/api/v2';
 const POKEMON_PER_PAGE = 20;
 
