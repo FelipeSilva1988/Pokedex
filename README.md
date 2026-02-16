@@ -109,4 +109,4 @@ Este projeto é de código aberto e está disponível para uso educacional.
 
 ---
 
-**Desenvolvido com ❤️ e JavaScript**
+**Desenvolvido por Felipe Silva**

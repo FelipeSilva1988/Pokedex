@@ -2,13 +2,11 @@
 const API_URL = 'https://pokeapi.co/api/v2';
 const POKEMON_PER_PAGE = 20;
 
-// Estado da aplicação
 let currentPage = 1;
 let allPokemon = [];
 let filteredPokemon = [];
 let currentFilter = '';
 
-// Elementos do DOM
 const pokemonGrid = document.getElementById('pokemonGrid');
 const loadingSpinner = document.getElementById('loadingSpinner');
 const searchInput = document.getElementById('searchInput');
@@ -20,7 +18,7 @@ const pageInfo = document.getElementById('pageInfo');
 const modal = document.getElementById('pokemonModal');
 const closeModal = document.querySelector('.close');
 
-// Tradução de stats
+
 const statTranslations = {
     'hp': 'HP',
     'attack': 'Ataque',
@@ -30,7 +28,7 @@ const statTranslations = {
     'speed': 'Velocidade'
 };
 
-// Inicialização
+
 async function init() {
     showLoading(true);
     await loadPokemonList();
@@ -39,7 +37,7 @@ async function init() {
     setupEventListeners();
 }
 
-// Event Listeners
+
 function setupEventListeners() {
     searchBtn.addEventListener('click', handleSearch);
     searchInput.addEventListener('keypress', (e) => {
@@ -61,14 +59,14 @@ function setupEventListeners() {
     });
 }
 
-// Carregar lista de Pokémon
+
 async function loadPokemonList() {
     try {
-        // Carregar os primeiros 151 Pokémon (Geração 1)
+        
         const response = await fetch(`${API_URL}/pokemon?limit=151`);
         const data = await response.json();
         
-        // Buscar detalhes de cada Pokémon
+        
         const pokemonPromises = data.results.map(async (pokemon) => {
             const pokemonData = await fetch(pokemon.url);
             return await pokemonData.json();
@@ -83,7 +81,7 @@ async function loadPokemonList() {
     }
 }
 
-// Mostrar/esconder loading
+
 function showLoading(show) {
     if (show) {
         loadingSpinner.classList.add('show');
@@ -94,7 +92,7 @@ function showLoading(show) {
     }
 }
 
-// Exibir Pokémon na grid
+
 function displayPokemon() {
     pokemonGrid.innerHTML = '';
     
@@ -115,7 +113,7 @@ function displayPokemon() {
     updatePagination();
 }
 
-// Criar card de Pokémon
+
 function createPokemonCard(pokemon) {
     const card = document.createElement('div');
     card.className = 'pokemon-card';
@@ -140,7 +138,7 @@ function createPokemonCard(pokemon) {
         <div class="pokemon-types">${types}</div>
     `;
     
-    // Aplicar cor de fundo baseada no tipo
+    
     const typeColor = getTypeColor(primaryType);
     card.style.background = `linear-gradient(135deg, ${typeColor}15 0%, white 50%)`;
     
@@ -149,7 +147,7 @@ function createPokemonCard(pokemon) {
     return card;
 }
 
-// Buscar Pokémon
+
 async function handleSearch() {
     const searchTerm = searchInput.value.trim().toLowerCase();
     
@@ -160,14 +158,14 @@ async function handleSearch() {
         return;
     }
     
-    // Buscar por nome ou ID
+   
     if (isNaN(searchTerm)) {
-        // Busca por nome
+        
         filteredPokemon = allPokemon.filter(pokemon => 
             pokemon.name.toLowerCase().includes(searchTerm)
         );
     } else {
-        // Busca por ID
+       
         filteredPokemon = allPokemon.filter(pokemon => 
             pokemon.id.toString() === searchTerm
         );
@@ -177,7 +175,7 @@ async function handleSearch() {
     displayPokemon();
 }
 
-// Filtrar por tipo
+
 function handleTypeFilter() {
     currentFilter = typeFilter.value;
     
@@ -193,7 +191,7 @@ function handleTypeFilter() {
     displayPokemon();
 }
 
-// Mudar página
+
 function changePage(direction) {
     const totalPages = Math.ceil(filteredPokemon.length / POKEMON_PER_PAGE);
     const newPage = currentPage + direction;
@@ -205,7 +203,7 @@ function changePage(direction) {
     }
 }
 
-// Atualizar paginação
+
 function updatePagination() {
     const totalPages = Math.ceil(filteredPokemon.length / POKEMON_PER_PAGE);
     
@@ -214,7 +212,7 @@ function updatePagination() {
     nextBtn.disabled = currentPage === totalPages || totalPages === 0;
 }
 
-// Mostrar detalhes do Pokémon
+
 async function showPokemonDetails(pokemon) {
     const primaryType = pokemon.types[0].type.name;
     const typeColor = getTypeColor(primaryType);
@@ -243,7 +241,7 @@ async function showPokemonDetails(pokemon) {
     const weight = (pokemon.weight / 10).toFixed(1);
     const height = (pokemon.height / 10).toFixed(1);
     
-    // Buscar descrição da espécie
+   
     let description = 'Carregando descrição...';
     try {
         const speciesResponse = await fetch(pokemon.species.url);
@@ -298,7 +296,7 @@ async function showPokemonDetails(pokemon) {
     modal.style.display = 'block';
 }
 
-// Utilitários
+
 function getTypeColor(type) {
     const colors = {
         normal: '#A8A878',
@@ -347,5 +345,5 @@ function translateType(type) {
     return translations[type] || type;
 }
 
-// Iniciar aplicação
+
 init();
